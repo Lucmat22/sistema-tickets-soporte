@@ -1,0 +1,23 @@
+{
+  "name": "sistema-tickets-soporte",
+  "version": "1.0.0",
+  "description": "Sistema de tickets de soporte técnico con máquina de estados, API REST y frontend vanilla — Node.js puro, cero dependencias.",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/tickets.test.js"
+  },
+  "keywords": [
+    "soporte-tecnico",
+    "tickets",
+    "helpdesk",
+    "nodejs",
+    "rest-api"
+  ],
+  "author": "Lucas Matías Guanin Chusin / Lucmatek",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

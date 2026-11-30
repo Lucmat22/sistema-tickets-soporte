@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema de Tickets de Soporte — Lucmatek</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><h1>🎫 Tickets de Soporte Técnico</h1><p>Lucmatek · Quito — flujo real de mesa de ayuda</p></header>
+<main>
+<section class="card"><h2>Nuevo ticket</h2>
+<form id="form-crear">
+<label>Cliente <input name="cliente" required></label>
+<label>Equipo <input name="equipo" required placeholder="PC, red, impresora…"></label>
+<label>Problema <textarea name="problema" required></textarea></label>
+<label>Prioridad <select name="prioridad"><option>media</option><option>baja</option><option>alta</option><option>crítica</option></select></label>
+<label>Técnico (opcional) <input name="tecnico"></label>
+<button>Crear ticket</button><span id="msg-crear"></span>
+</form></section>
+<section class="card"><h2>Tickets</h2>
+<div class="filtros">
+<input id="f-q" placeholder="Buscar por texto…">
+<select id="f-estado"><option value="">Todos los estados</option><option value="abierto">abierto</option><option value="en_proceso">en proceso</option><option value="resuelto">resuelto</option><option value="cerrado">cerrado</option></select>
+<select id="f-prioridad"><option value="">Todas las prioridades</option><option>baja</option><option>media</option><option>alta</option><option>crítica</option></select>
+<input id="f-tecnico" placeholder="Filtrar por técnico">
+<button id="btn-filtrar">Filtrar</button>
+</div>
+<ul id="lista"></ul>
+</section>
+<section class="card" id="detalle" hidden><h2>Detalle</h2><div id="detalle-body"></div>
+<form id="form-comentario"><label>Autor <input name="autor" required></label><label>Comentario <textarea name="texto" required></textarea></label><button>Comentar</button></form>
+<div class="acciones">
+<select id="nuevo-estado"><option value="en_proceso">en proceso</option><option value="resuelto">resuelto</option><option value="cerrado">cerrado</option><option value="abierto">abierto</option></select>
+<button id="btn-estado">Cambiar estado</button>
+<input id="asignar-tecnico" placeholder="Nombre del técnico"><button id="btn-asignar">Asignar</button>
+<span id="msg-detalle"></span></div>
+</section>
+</main>
+<footer>Hecho con Node.js puro, sin frameworks · Lucas Matías Guanin Chusin / Lucmatek</footer>
+<script src="/app.js"></script>
+</body></html>
