@@ -1,4 +1,3 @@
-
 let actual = null;
 const $ = s => document.querySelector(s);
 async function cargar() {

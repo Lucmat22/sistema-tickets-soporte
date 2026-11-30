@@ -1,4 +1,3 @@
-// Datos semilla ficticios: ningún nombre ni empresa es real.
 function seedTickets() {
   const base = "2026-11-20T09:00:00.000Z";
   const mk = (id, cliente, equipo, problema, prioridad, tecnico, estado, comentarios=[]) => ({

@@ -1,4 +1,3 @@
-// Servidor HTTP puro (node:http, cero dependencias): API REST + frontend estático.
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -46,7 +45,6 @@ function createServer({ dataFile } = {}) {
       }
       if (p.startsWith("/api/")) return sendJson(res, 404, { error: "Ruta no encontrada" });
 
-      // Estáticos
       const file = p === "/" ? path.join(PUBLIC, "index.html") : path.join(PUBLIC, p);
       if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return sendJson(res, 404, { error: "No encontrado" });
       res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });

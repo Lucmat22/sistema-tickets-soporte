@@ -1,12 +1,10 @@
-// Dominio: tickets de soporte técnico y su máquina de estados.
 const PRIORIDADES = ["baja", "media", "alta", "crítica"];
 const ESTADOS = ["abierto", "en_proceso", "resuelto", "cerrado"];
 
-// Transiciones permitidas. Todo lo que no esté aquí es inválido.
 const TRANSICIONES = {
   abierto: ["en_proceso"],
   en_proceso: ["resuelto"],
-  resuelto: ["cerrado", "en_proceso"], // cerrar, o reabrir si el problema vuelve
+  resuelto: ["cerrado", "en_proceso"],
   cerrado: [],
 };
 
